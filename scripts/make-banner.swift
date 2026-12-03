@@ -1,5 +1,5 @@
 // Renders assets/banner.png (1280x640). Usage: swift scripts/make-banner.swift assets/banner.png
-// Story: a self-signed .pem (amber "!", not trusted by the system) becomes a pinned one (blue pin).
+// Story: a self-signed .pem (red "!", not trusted by the system) becomes a pinned one (blue pin).
 import AppKit
 
 let W = 1280.0, H = 640.0
@@ -11,7 +11,7 @@ func rgb(_ hex: Int, _ a: CGFloat = 1) -> NSColor {
 }
 let bgColor = rgb(0x0B0F17)
 let accent = rgb(0x58A6FF)
-let amber = rgb(0xF5A524)
+let red = rgb(0xF85149)
 
 let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W), pixelsHigh: Int(H), bitsPerSample: 8,
                            samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
@@ -138,9 +138,9 @@ func pushpin(_ x: CGFloat, _ y: CGFloat) {
 
 // before: self-signed, not trusted by the system
 cg.setAlpha(0.6)
-pemDocument(x: 90, y: 237, seal: amber)
+pemDocument(x: 90, y: 237, seal: red)
 cg.setAlpha(1)
-badge(x: 214, y: 397, color: amber, glyph: exclamation)
+badge(x: 214, y: 397, color: red, glyph: exclamation)
 
 // arrow
 let arrow = NSBezierPath()
