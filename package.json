@@ -52,7 +52,7 @@
   "bugs": {
     "url": "https://github.com/VoidElle/expo-self-signed-https/issues"
   },
-  "author": "VoidElle <> (https://github.com/VoidElle)",
+  "author": "VoidElle (https://github.com/VoidElle)",
   "license": "MIT",
   "homepage": "https://github.com/VoidElle/expo-self-signed-https#readme",
   "devDependencies": {
