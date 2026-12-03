@@ -181,8 +181,8 @@ npm install
 npm run build && npm run lint && npm test
 ```
 
-End-to-end: [docs/e2e-results.md](docs/e2e-results.md) describes the example app, the local test server and how to
-run every case on a simulator and an emulator.
+Unit tests and the end-to-end suite (example app, local test server, simulator and emulator): see
+[docs/testing.md](docs/testing.md).
 
 ## License 📄
 
