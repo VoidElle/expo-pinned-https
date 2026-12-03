@@ -1,10 +1,10 @@
 name: Publish
 
-# Runs only when a tag v* is pushed. Authenticates with npm Trusted Publishing (OIDC): no token.
+# Runs when a GitHub release is published (drafts and bare tags do not publish). Authenticates with npm Trusted Publishing (OIDC): no token.
 # Trusted publisher on npmjs.com: GitHub Actions, VoidElle/expo-self-signed-https, workflow publish.yml.
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
 
 jobs:
   publish:
