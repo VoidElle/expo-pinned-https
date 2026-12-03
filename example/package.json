@@ -1,0 +1,27 @@
+{
+  "name": "expo-pinned-https-example",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~58.1.1",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "expo-pinned-https": "file:.."
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "fixtures": "node ../scripts/make-fixtures.mjs"
+  },
+  "private": true,
+  "expo": {
+    "autolinking": {
+      "nativeModulesDir": ".."
+    }
+  }
+}

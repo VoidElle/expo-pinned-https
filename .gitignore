@@ -55,3 +55,7 @@ yarn-error.log
 
 # Expo
 .expo/*
+
+# e2e: generated test certificates, keys and app fixtures (scripts/make-test-certs.sh, scripts/make-fixtures.mjs)
+test-server/certs/
+example/fixtures.ts
