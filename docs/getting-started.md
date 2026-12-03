@@ -19,6 +19,11 @@ npx expo install expo-self-signed-https
 
 Then rebuild the native app (`npx expo run:ios`, `npx expo run:android`, or a new EAS build).
 
+> [!NOTE]
+> **React Native without Expo:** run `npx install-expo-modules@latest` first
+> ([guide](https://docs.expo.dev/bare/installing-expo-modules/)), then install this package and `pod install`.
+> Built for React Native 0.88 (Expo SDK 58). Only tested in an Expo app.
+
 ## First request
 
 You need the server's certificate in PEM form. [Certificates and pins](certificates.md) shows how to get it and
