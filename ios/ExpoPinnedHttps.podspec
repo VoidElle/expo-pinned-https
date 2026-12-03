@@ -15,7 +15,7 @@ Pod::Spec.new do |s|
     :tvos => '16.4'
   }
   s.swift_version  = '5.9'
-  s.source         = { git: 'https://github.com/VoidElle/expo-pinned-https' }
+  s.source         = { git: 'https://github.com/VoidElle/expo-pinned-https.git', tag: "v#{s.version}" }
   s.static_framework = true
 
   s.dependency 'ExpoModulesCore'

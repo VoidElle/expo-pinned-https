@@ -38,7 +38,7 @@ class PinnedClient(appContext: AppContext, config: PinnedClientConfig) : SharedO
       }
     }
     val context = SSLContext.getInstance("TLS").apply { init(null, arrayOf(anchorOnlyTrustManager(anchors)), null) }
-    host.host to PinnedHost(anchors, host.pins.toSet(), Tls12SocketFactory(context.socketFactory))
+    host.host.lowercase() to PinnedHost(anchors, host.pins.toSet(), Tls12SocketFactory(context.socketFactory))
   }
 
   suspend fun request(request: PinnedRequest): Map<String, Any> = withContext(Dispatchers.IO) {
@@ -58,7 +58,7 @@ class PinnedClient(appContext: AppContext, config: PinnedClientConfig) : SharedO
     val url = runCatching { URL(request.url) }.getOrNull()
       ?: throw CodedException(ERR_BAD_URL, "Invalid URL: ${request.url}", null)
     if (url.protocol != "https") throw CodedException(ERR_BAD_URL, "Only https URLs are allowed: ${request.url}", null)
-    val host = hosts[url.host] ?: throw CodedException(ERR_BAD_URL, "Host not configured: ${url.host}", null)
+    val host = hosts[url.host.lowercase()] ?: throw CodedException(ERR_BAD_URL, "Host not configured: ${url.host}", null)
     val method = request.method.uppercase()
     if (method == "PATCH") throw CodedException(ERR_NETWORK, "PATCH is not supported on Android", null)
 
@@ -67,7 +67,7 @@ class PinnedClient(appContext: AppContext, config: PinnedClientConfig) : SharedO
     try {
       connection.sslSocketFactory = host.socketFactory
       // No SAN check by design (see README threat model): anchor-only trust + host allowlist replace it.
-      connection.hostnameVerifier = HostnameVerifier { hostname, _ -> hostname == url.host }
+      connection.hostnameVerifier = HostnameVerifier { hostname, _ -> hostname.equals(url.host, ignoreCase = true) }
       connection.instanceFollowRedirects = false
       connection.useCaches = false
       val timeout = if (request.timeoutMs > 0) request.timeoutMs else DEFAULT_TIMEOUT_MS
