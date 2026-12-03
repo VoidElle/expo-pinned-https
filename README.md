@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/banner.png" alt="expo-pinned-https: trust only the certificates you ship" width="100%">
+  <img src="./assets/banner.png" alt="expo-pinned-https: trust only the certificates you ship" width="640">
   <br><br>
   <a href="https://github.com/VoidElle/expo-pinned-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-pinned-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/VoidElle/expo-pinned-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-pinned-https?style=flat-square" alt="license"></a>
