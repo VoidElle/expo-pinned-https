@@ -42,11 +42,9 @@ public final class PinnedClient: SharedObject {
     super.init()
   }
 
-  public override func sharedObjectWillRelease() {
-    session.finishTasksAndInvalidate()
-    super.sharedObjectWillRelease()
-  }
-
+  // Not in sharedObjectWillRelease: JS may drop the client while a request is still queued
+  // (`createPinnedClient(...).request(...)`), and a task on an invalidated session throws an ObjC exception.
+  // A running request() retains self, so deinit runs only after the last one.
   deinit {
     session.finishTasksAndInvalidate()
   }

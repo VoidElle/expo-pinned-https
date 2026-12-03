@@ -125,14 +125,17 @@ export default function App() {
     if (cases.length > 1) console.log('[e2e] DONE');
   };
 
-  // `pinnedhttps-example://autorun?host=...` runs every case at launch, for log-driven e2e without tapping.
+  // `pinnedhttps-example://autorun?host=...` runs every case, at launch or while the app is open, for log-driven e2e.
   useEffect(() => {
-    Linking.getInitialURL().then((u) => {
+    const onUrl = (u?: string | null) => {
       if (!u?.includes('autorun')) return;
       const h = u.match(/host=([^&]+)/)?.[1] ?? DEFAULT_HOST;
       setHost(h);
       run(CASES, h);
-    });
+    };
+    Linking.getInitialURL().then(onUrl);
+    const sub = Linking.addEventListener('url', ({ url }) => onUrl(url));
+    return () => sub.remove();
   }, []);
 
   return (

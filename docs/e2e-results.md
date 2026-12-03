@@ -13,26 +13,36 @@ adb shell am start -a android.intent.action.VIEW -d 'pinnedhttps-example://autor
 Each case logs `[e2e] PASS|FAIL <case>: ...` (iOS: `log stream --predicate 'subsystem == "com.facebook.react.log"'`
 on the booted simulator; Android: `adb logcat -s ReactNativeJS`).
 
-## 2026-12-03, macOS 27.2.1, Xcode 27.2, iOS 27.2 simulator / Android emulator `Pixel_9_Pro`
+## 2026-12-03, macOS 27.2.1, Xcode 27.2, iOS 27.2 simulator "iPhone 17" / Android emulator `Pixel_9_Pro`
 
-Not run. In the session that set up this item, the agent's permission rules denied `npx expo prebuild*` and
-`npx expo run*`. Without prebuild there is no native project, so there is no native build and no app to run.
-Done in that session: certificates, test server (smoke-tested with curl: `/json`, `/redirect`, `/status/500` and
-`POST /echo` answer as expected on all ports), fixtures (the pins from Node `crypto` match the openssl pins), and
-the example app (typecheck with `tsc --noEmit` passes).
+Native builds with `xcodebuild` (Debug, simulator) and `./gradlew :app:assembleDebug` after
+`npx expo prebuild --clean`. iOS run started with "Run all" (`simctl openurl` shows a confirmation dialog); Android
+with the `am start` autorun intent. Results read from the Metro log.
+
+The first iOS run crashed on the second case: `NSGenericException: Task created in a session that has been
+invalidated`. `sharedObjectWillRelease()` invalidated the URLSession when JS dropped the client, while a request was
+still queued (`createPinnedClient(...).request(...)`). Fixed by invalidating only in `deinit`. The table is the run
+after the fix.
 
 | Case | iOS | Android |
 |------|-----|---------|
-| Native build (`expo prebuild --clean` + `expo run:*`) | not run: prebuild denied | not run: prebuild denied |
-| right anchor, no pins | not run: no build | not run: no build |
-| right anchor, right pin | not run: no build | not run: no build |
-| right anchor, wrong pin | not run: no build | not run: no build |
-| unrelated anchor | not run: no build | not run: no build |
-| CA as anchor, CA pin, CA-signed leaf | not run: no build | not run: no build |
-| RSA 2048 / 3072 / 4096 with pin | not run: no build | not run: no build |
-| EC P-256 / P-384 / P-521 with pin | not run: no build | not run: no build |
-| host not configured / `http://` | not run: no build | not run: no build |
-| `/redirect` (302, not followed) | not run: no build | not run: no build |
-| `/slow` with `timeoutMs: 2000` | not run: no build | not run: no build |
-| axios `/status/404`, `/status/500` | not run: no build | not run: no build |
-| axios `POST /echo` JSON | not run: no build | not run: no build |
+| Native build | pass | pass |
+| right anchor, no pins | pass (200) | pass (200) |
+| right anchor, right pin | pass (200) | pass (200) |
+| right anchor, wrong pin | pass (`UNTRUSTED`, pin mismatch) | pass (`UNTRUSTED`, pin mismatch) |
+| unrelated anchor | pass (`UNTRUSTED`) | pass (`UNTRUSTED`) |
+| CA as anchor, CA pin, CA-signed leaf | pass (200) | pass (200) |
+| RSA 2048 / 3072 / 4096 with pin | pass (200) | pass (200) |
+| EC P-256 / P-384 with pin | pass (200) | pass (200) |
+| EC P-521 with pin | **fail**: `UNTRUSTED`, `URLError -1200` before the trust check | **fail**: `UNTRUSTED`, `SSLV3_ALERT_HANDSHAKE_FAILURE` |
+| host not configured / `http://` | pass (`BAD_URL`) | pass (`BAD_URL`) |
+| `/redirect` (302, not followed) | pass (302) | pass (302) |
+| `/slow` with `timeoutMs: 2000` | pass (`TIMEOUT`) | pass (`TIMEOUT`) |
+| axios `/status/404`, `/status/500` | pass | pass |
+| axios `POST /echo` JSON | pass (200) | pass (200) |
+
+P-521: the server refuses the ClientHello. A P-521 server key needs the `ecdsa_secp521r1_sha512` signature
+scheme, and neither platform TLS client offers it. Reproduced with
+`openssl s_client -connect 127.0.0.1:8448 -sigalgs "ECDSA+SHA256:ECDSA+SHA384:RSA-PSS+SHA256:RSA+SHA256"`
+(alert 40); with `-sigalgs ECDSA+SHA512` the handshake succeeds. Platform limit, not a pinning bug: a P-521 *server*
+key cannot be used. A P-521 key elsewhere in the chain (e.g. a CA) was not tested.
