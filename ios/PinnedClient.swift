@@ -3,8 +3,8 @@ import Foundation
 import OSLog
 import Security
 
-// Console.app / Xcode: filter subsystem "ExpoPinnedHttps". Values are public so they are readable on a release build.
-let pinnedLog = Logger(subsystem: "ExpoPinnedHttps", category: "https")
+// Console.app / Xcode: filter subsystem "ExpoSelfSignedHttps". Values are public so they are readable on a release build.
+let pinnedLog = Logger(subsystem: "ExpoSelfSignedHttps", category: "https")
 
 struct PinnedHost {
   let anchors: [SecCertificate]
@@ -23,7 +23,7 @@ public final class PinnedClient: SharedObject {
       var anchors: [SecCertificate] = []
       for (index, pem) in host.certificates.enumerated() {
         guard let certificate = pinnedCertificate(fromPEM: pem) else {
-          throw pinnedError("ERR_PINNED_HTTPS_BAD_CONFIG", "certificates[\(index)] of host \(host.host) is not a valid PEM X.509 certificate")
+          throw pinnedError("ERR_SELF_SIGNED_HTTPS_BAD_CONFIG", "certificates[\(index)] of host \(host.host) is not a valid PEM X.509 certificate")
         }
         anchors.append(certificate)
       }
@@ -53,7 +53,7 @@ public final class PinnedClient: SharedObject {
     guard let url = URL(string: options.url), url.scheme?.lowercased() == "https",
           let host = url.host?.lowercased(), let pinnedHost = hosts[host] else {
       pinnedLog.error("Refused URL \(options.url, privacy: .public)")
-      throw pinnedError("ERR_PINNED_HTTPS_BAD_URL", "Only https URLs to a configured host are allowed: \(options.url)")
+      throw pinnedError("ERR_SELF_SIGNED_HTTPS_BAD_URL", "Only https URLs to a configured host are allowed: \(options.url)")
     }
     var request = URLRequest(url: url)
     request.httpMethod = options.method.uppercased()
@@ -77,11 +77,11 @@ public final class PinnedClient: SharedObject {
       pinnedLog.error("<-- \(code, privacy: .public) \(url.absoluteString, privacy: .public): \(message, privacy: .public)")
       throw pinnedError(code, message)
     } catch {
-      pinnedLog.error("<-- ERR_PINNED_HTTPS_NETWORK \(url.absoluteString, privacy: .public): \(error.localizedDescription, privacy: .public)")
-      throw pinnedError("ERR_PINNED_HTTPS_NETWORK", error.localizedDescription)
+      pinnedLog.error("<-- ERR_SELF_SIGNED_HTTPS_NETWORK \(url.absoluteString, privacy: .public): \(error.localizedDescription, privacy: .public)")
+      throw pinnedError("ERR_SELF_SIGNED_HTTPS_NETWORK", error.localizedDescription)
     }
     guard let http = response as? HTTPURLResponse else {
-      throw pinnedError("ERR_PINNED_HTTPS_NETWORK", "No HTTP response")
+      throw pinnedError("ERR_SELF_SIGNED_HTTPS_NETWORK", "No HTTP response")
     }
     if debug {
       pinnedLog.info("<-- \(http.statusCode) \(url.absoluteString, privacy: .public) (\(data.count) bytes)")
@@ -97,14 +97,14 @@ public final class PinnedClient: SharedObject {
 func pinnedErrorCode(_ error: URLError, trustFailure: String?) -> String {
   switch error.code {
   case .timedOut:
-    return "ERR_PINNED_HTTPS_TIMEOUT"
+    return "ERR_SELF_SIGNED_HTTPS_TIMEOUT"
   case .cancelled where trustFailure != nil:
-    return "ERR_PINNED_HTTPS_UNTRUSTED"
+    return "ERR_SELF_SIGNED_HTTPS_UNTRUSTED"
   case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate,
        .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid:
-    return "ERR_PINNED_HTTPS_UNTRUSTED"
+    return "ERR_SELF_SIGNED_HTTPS_UNTRUSTED"
   default:
-    return "ERR_PINNED_HTTPS_NETWORK"
+    return "ERR_SELF_SIGNED_HTTPS_NETWORK"
   }
 }
 

@@ -14,7 +14,7 @@ or `npx expo prebuild`. It does not work in Expo Go or on web.
 ## Install
 
 ```sh
-npx expo install expo-pinned-https
+npx expo install expo-self-signed-https
 ```
 
 Then rebuild the native app (`npx expo run:ios`, `npx expo run:android`, or a new EAS build).
@@ -25,7 +25,7 @@ You need the server's certificate in PEM form. [Certificates and pins](certifica
 how to compute a pin.
 
 ```ts
-import { createPinnedClient } from 'expo-pinned-https';
+import { createPinnedClient } from 'expo-self-signed-https';
 
 const DEVICE_CERT = `-----BEGIN CERTIFICATE-----
 MIIB...
@@ -71,7 +71,7 @@ const client = createPinnedClient({
 
 ```ts
 import axios from 'axios';
-import { pinnedHttpsAdapter } from 'expo-pinned-https/axios';
+import { pinnedHttpsAdapter } from 'expo-self-signed-https/axios';
 
 const api = axios.create({
   baseURL: 'https://192.168.1.10',

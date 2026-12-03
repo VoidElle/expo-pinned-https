@@ -1,4 +1,4 @@
-package expo.modules.pinnedhttps
+package expo.modules.selfsignedhttps
 
 import android.os.SystemClock
 import android.util.Base64
@@ -18,7 +18,7 @@ import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
-private const val TAG = "ExpoPinnedHttps"
+private const val TAG = "ExpoSelfSignedHttps"
 private const val DEFAULT_TIMEOUT_MS = 60_000
 
 private class PinnedHost(

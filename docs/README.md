@@ -1,4 +1,4 @@
-# expo-pinned-https documentation
+# expo-self-signed-https documentation
 
 ## Using the library
 

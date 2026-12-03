@@ -1,6 +1,6 @@
 import axios, { AxiosAdapter, AxiosError, AxiosHeaders, AxiosResponse } from 'axios';
 
-import type { PinnedClient, PinnedResponse } from './ExpoPinnedHttps.types';
+import type { PinnedClient, PinnedResponse } from './ExpoSelfSignedHttps.types';
 
 /** axios adapter sending requests through a pinned client. Responses follow axios `settle` semantics. */
 export function pinnedHttpsAdapter(client: PinnedClient): AxiosAdapter {
@@ -33,7 +33,7 @@ export function pinnedHttpsAdapter(client: PinnedClient): AxiosAdapter {
       });
     } catch (error) {
       // Same codes the default adapters give: a trust failure is a plain network error
-      const timedOut = (error as { code?: string })?.code === 'ERR_PINNED_HTTPS_TIMEOUT';
+      const timedOut = (error as { code?: string })?.code === 'ERR_SELF_SIGNED_HTTPS_TIMEOUT';
       throw Object.assign(
         new AxiosError(
           timedOut ? `timeout of ${config.timeout}ms exceeded` : 'Network Error',

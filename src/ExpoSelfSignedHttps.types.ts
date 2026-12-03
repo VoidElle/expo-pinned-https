@@ -33,8 +33,8 @@ export type PinnedClient = {
   request(req: PinnedRequest): Promise<PinnedResponse>;
 };
 
-export type PinnedHttpsErrorCode =
-  | 'ERR_PINNED_HTTPS_BAD_URL'
-  | 'ERR_PINNED_HTTPS_UNTRUSTED'
-  | 'ERR_PINNED_HTTPS_TIMEOUT'
-  | 'ERR_PINNED_HTTPS_NETWORK';
+export type SelfSignedHttpsErrorCode =
+  | 'ERR_SELF_SIGNED_HTTPS_BAD_URL'
+  | 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED'
+  | 'ERR_SELF_SIGNED_HTTPS_TIMEOUT'
+  | 'ERR_SELF_SIGNED_HTTPS_NETWORK';

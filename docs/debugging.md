@@ -10,8 +10,8 @@ const client = createPinnedClient({ hosts, debug: true });
 
 | | Where | Filter |
 |---|---|---|
-| iOS | Xcode console, Console.app | subsystem `ExpoPinnedHttps` |
-| Android | Logcat | tag `ExpoPinnedHttps` (`adb logcat -s ExpoPinnedHttps`) |
+| iOS | Xcode console, Console.app | subsystem `ExpoSelfSignedHttps` |
+| Android | Logcat | tag `ExpoSelfSignedHttps` (`adb logcat -s ExpoSelfSignedHttps`) |
 
 With `debug` on you get method, URL, status, timing and trust decisions; on iOS also the negotiated TLS version and
 cipher, and connect / handshake timings. Failed requests are logged even with `debug` off. Bodies and header values
@@ -21,19 +21,19 @@ Turn `debug` off in production builds: URLs can carry identifiers.
 
 ## Common failures
 
-### `Cannot find native module 'ExpoPinnedHttps'`
+### `Cannot find native module 'ExpoSelfSignedHttps'`
 
 The app runs in Expo Go, or the native app was not rebuilt after installing the package. Use a development build
 and rebuild (`npx expo run:ios`, `npx expo run:android`).
 
-### `ERR_PINNED_HTTPS_BAD_URL`
+### `ERR_SELF_SIGNED_HTTPS_BAD_URL`
 
 - The URL host is not a key of `hosts`. Matching is exact: `192.168.1.10` and `device.local` are different hosts,
   even if they resolve to the same device.
 - The URL starts with `http://`.
 - Android emulator: the host machine is `10.0.2.2`, not `127.0.0.1`. Configure the host you actually call.
 
-### `ERR_PINNED_HTTPS_UNTRUSTED`
+### `ERR_SELF_SIGNED_HTTPS_UNTRUSTED`
 
 Read the reason in the message (see [Error handling](error-handling.md#reading-the-reason)):
 
@@ -45,12 +45,12 @@ Read the reason in the message (see [Error handling](error-handling.md#reading-t
 
 Also check the device clock: certificate validity dates are checked against it.
 
-### `ERR_PINNED_HTTPS_TIMEOUT`
+### `ERR_SELF_SIGNED_HTTPS_TIMEOUT`
 
 `timeoutMs` is an idle timeout: it fires when nothing arrives for that long, not when the whole request takes
 longer. Check that the phone is on the same network as the device, and that the device is awake.
 
-### `ERR_PINNED_HTTPS_NETWORK`
+### `ERR_SELF_SIGNED_HTTPS_NETWORK`
 
 Connection refused, no route, Wi-Fi off. On Android, also `PATCH` (not supported). The reason in the message says
 which.

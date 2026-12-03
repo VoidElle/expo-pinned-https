@@ -1,6 +1,6 @@
 import { NativeModule, requireNativeModule, SharedObject } from 'expo';
 
-import type { PinnedResponse } from './ExpoPinnedHttps.types';
+import type { PinnedResponse } from './ExpoSelfSignedHttps.types';
 
 // JS⇄native contract shared with ios/ and android/: keep in sync.
 export type NativePinnedClientConfig = {
@@ -21,8 +21,8 @@ export declare class NativePinnedClient extends SharedObject {
   request(req: NativePinnedRequest): Promise<PinnedResponse>;
 }
 
-declare class ExpoPinnedHttpsModule extends NativeModule {
+declare class ExpoSelfSignedHttpsModule extends NativeModule {
   PinnedClient: typeof NativePinnedClient;
 }
 
-export default requireNativeModule<ExpoPinnedHttpsModule>('ExpoPinnedHttps');
+export default requireNativeModule<ExpoSelfSignedHttpsModule>('ExpoSelfSignedHttps');

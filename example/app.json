@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "expo-pinned-https-example",
-    "slug": "expo-pinned-https-example",
+    "name": "expo-self-signed-https-example",
+    "slug": "expo-self-signed-https-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "expo.modules.pinnedhttps.example"
+      "bundleIdentifier": "expo.modules.selfsignedhttps.example"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,12 +18,12 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "expo.modules.pinnedhttps.example"
+      "package": "expo.modules.selfsignedhttps.example"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "pinnedhttps-example",
+    "scheme": "selfsignedhttps-example",
     "experiments": {
       "autolinkingModuleResolution": true
     }

@@ -3,7 +3,7 @@
 ## `createPinnedClient(config)`
 
 ```ts
-import { createPinnedClient } from 'expo-pinned-https';
+import { createPinnedClient } from 'expo-self-signed-https';
 
 function createPinnedClient(config: PinnedClientConfig): PinnedClient;
 ```
@@ -38,7 +38,7 @@ URL host is exact and case-insensitive; any port is allowed.
 - a pin is not a base64 SHA-256.
 
 A PEM that passes this check but is not a valid X.509 certificate makes the native side throw an error with code
-`ERR_PINNED_HTTPS_BAD_CONFIG`.
+`ERR_SELF_SIGNED_HTTPS_BAD_CONFIG`.
 
 ## `client.request(req)`
 
@@ -70,7 +70,7 @@ one of the codes in [Error handling](error-handling.md).
 ## `pinnedHttpsAdapter(client)`
 
 ```ts
-import { pinnedHttpsAdapter } from 'expo-pinned-https/axios';
+import { pinnedHttpsAdapter } from 'expo-self-signed-https/axios';
 
 function pinnedHttpsAdapter(client: PinnedClient): AxiosAdapter;
 ```
@@ -87,8 +87,8 @@ An axios adapter that sends every request through `client`.
 
 ## Types
 
-All types are exported from `expo-pinned-https`:
+All types are exported from `expo-self-signed-https`:
 
 `PinnedClientConfig`, `PinnedHostConfig`, `PinnedClient`, `PinnedRequest`, `PinnedResponse`,
-`PinnedHttpsErrorCode` (`'ERR_PINNED_HTTPS_BAD_URL' | 'ERR_PINNED_HTTPS_UNTRUSTED' | 'ERR_PINNED_HTTPS_TIMEOUT' |
-'ERR_PINNED_HTTPS_NETWORK'`).
+`SelfSignedHttpsErrorCode` (`'ERR_SELF_SIGNED_HTTPS_BAD_URL' | 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED' | 'ERR_SELF_SIGNED_HTTPS_TIMEOUT' |
+'ERR_SELF_SIGNED_HTTPS_NETWORK'`).

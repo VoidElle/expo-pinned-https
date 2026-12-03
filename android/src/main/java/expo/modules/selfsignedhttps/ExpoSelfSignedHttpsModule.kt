@@ -1,4 +1,4 @@
-package expo.modules.pinnedhttps
+package expo.modules.selfsignedhttps
 
 import expo.modules.kotlin.functions.Coroutine
 import expo.modules.kotlin.modules.Module
@@ -25,9 +25,9 @@ class PinnedRequest : Record {
   @Field val timeoutMs: Int = 0
 }
 
-class ExpoPinnedHttpsModule : Module() {
+class ExpoSelfSignedHttpsModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("ExpoPinnedHttps")
+    Name("ExpoSelfSignedHttps")
 
     Class(PinnedClient::class) {
       Constructor { config: PinnedClientConfig ->

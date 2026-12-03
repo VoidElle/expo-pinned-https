@@ -5,11 +5,11 @@
 Do not open a public issue for a security problem.
 
 Report it privately through GitHub: **Security** tab of the repository → **Report a vulnerability**
-([direct link](https://github.com/VoidElle/expo-pinned-https/security/advisories/new)).
+([direct link](https://github.com/VoidElle/expo-self-signed-https/security/advisories/new)).
 
 Include:
 
-- the version of `expo-pinned-https`, the platform (iOS / Android) and its version;
+- the version of `expo-self-signed-https`, the platform (iOS / Android) and its version;
 - what an attacker can do, and under which conditions (same network, control of a server, …);
 - steps or a minimal config to reproduce.
 

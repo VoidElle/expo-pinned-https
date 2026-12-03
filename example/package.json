@@ -1,12 +1,12 @@
 {
-  "name": "expo-pinned-https-example",
+  "name": "expo-self-signed-https-example",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
     "expo": "~58.1.1",
     "react": "19.3.0",
     "react-native": "0.88.1",
-    "expo-pinned-https": "file:.."
+    "expo-self-signed-https": "file:.."
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

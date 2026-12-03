@@ -1,4 +1,4 @@
-package expo.modules.pinnedhttps
+package expo.modules.selfsignedhttps
 
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -14,11 +14,11 @@ import javax.net.ssl.X509TrustManager
 
 // Pure JVM helpers (no Android / Expo imports) so they can be compiled and checked off-device.
 
-const val ERR_BAD_CONFIG = "ERR_PINNED_HTTPS_BAD_CONFIG"
-const val ERR_BAD_URL = "ERR_PINNED_HTTPS_BAD_URL"
-const val ERR_UNTRUSTED = "ERR_PINNED_HTTPS_UNTRUSTED"
-const val ERR_TIMEOUT = "ERR_PINNED_HTTPS_TIMEOUT"
-const val ERR_NETWORK = "ERR_PINNED_HTTPS_NETWORK"
+const val ERR_BAD_CONFIG = "ERR_SELF_SIGNED_HTTPS_BAD_CONFIG"
+const val ERR_BAD_URL = "ERR_SELF_SIGNED_HTTPS_BAD_URL"
+const val ERR_UNTRUSTED = "ERR_SELF_SIGNED_HTTPS_UNTRUSTED"
+const val ERR_TIMEOUT = "ERR_SELF_SIGNED_HTTPS_TIMEOUT"
+const val ERR_NETWORK = "ERR_SELF_SIGNED_HTTPS_NETWORK"
 
 /** Parses one PEM certificate; throws CertificateException if it is not exactly one X.509 certificate. */
 fun parsePemCertificate(pem: String): X509Certificate {

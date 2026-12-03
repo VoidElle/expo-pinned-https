@@ -3,8 +3,8 @@
 ## Setup
 
 ```sh
-git clone https://github.com/VoidElle/expo-pinned-https.git
-cd expo-pinned-https
+git clone https://github.com/VoidElle/expo-self-signed-https.git
+cd expo-self-signed-https
 npm install
 ```
 
@@ -27,8 +27,8 @@ see [Testing](testing.md). Say in the pull request which platforms you ran it on
 
 ```
 src/index.ts                  createPinnedClient: config validation, request defaults
-src/axios.ts                  pinnedHttpsAdapter (subpath export expo-pinned-https/axios)
-src/ExpoPinnedHttpsModule.ts  native module binding and the JS ⇄ native types
+src/axios.ts                  pinnedHttpsAdapter (subpath export expo-self-signed-https/axios)
+src/ExpoSelfSignedHttpsModule.ts  native module binding and the JS ⇄ native types
 src/__tests__/                Jest tests, native module mocked
 ios/PinnedClient.swift        URLSession client, per-request trust delegate
 ios/PinnedTrust.swift         PEM parsing, SPKI hashing, trust evaluation (no Expo dependency)
@@ -41,15 +41,15 @@ test-server/                  local HTTPS server for e2e
 
 ## The JS ⇄ native contract
 
-`src/ExpoPinnedHttpsModule.ts`, `ios/` and `android/` share one contract. Change all three together, or none:
+`src/ExpoSelfSignedHttpsModule.ts`, `ios/` and `android/` share one contract. Change all three together, or none:
 
-- Native module `ExpoPinnedHttps`, shared object class `PinnedClient`.
+- Native module `ExpoSelfSignedHttps`, shared object class `PinnedClient`.
 - Constructor `{ hosts: { host, certificates, pins }[], debug }`; an invalid PEM throws
-  `ERR_PINNED_HTTPS_BAD_CONFIG`.
+  `ERR_SELF_SIGNED_HTTPS_BAD_CONFIG`.
 - `request({ url, method, headers, body, timeoutMs })` resolves `{ status, headers, body }` (header names
   lowercased) for every HTTP status.
-- Rejection codes `ERR_PINNED_HTTPS_BAD_URL`, `ERR_PINNED_HTTPS_UNTRUSTED`, `ERR_PINNED_HTTPS_TIMEOUT`,
-  `ERR_PINNED_HTTPS_NETWORK`, with the reason in the message.
+- Rejection codes `ERR_SELF_SIGNED_HTTPS_BAD_URL`, `ERR_SELF_SIGNED_HTTPS_UNTRUSTED`, `ERR_SELF_SIGNED_HTTPS_TIMEOUT`,
+  `ERR_SELF_SIGNED_HTTPS_NETWORK`, with the reason in the message.
 
 A change to the trust rules must keep iOS and Android identical and update the [Security model](security-model.md).
 

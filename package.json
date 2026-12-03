@@ -1,5 +1,5 @@
 {
-  "name": "expo-pinned-https",
+  "name": "expo-self-signed-https",
   "version": "0.1.0",
   "description": "HTTPS client for Expo/React Native that trusts only the certificates you provide and pins their SPKI.",
   "main": "build/index.js",
@@ -48,13 +48,13 @@
     "self-signed",
     "iot"
   ],
-  "repository": "https://github.com/VoidElle/expo-pinned-https",
+  "repository": "https://github.com/VoidElle/expo-self-signed-https",
   "bugs": {
-    "url": "https://github.com/VoidElle/expo-pinned-https/issues"
+    "url": "https://github.com/VoidElle/expo-self-signed-https/issues"
   },
   "author": "VoidElle <> (https://github.com/VoidElle)",
   "license": "MIT",
-  "homepage": "https://github.com/VoidElle/expo-pinned-https#readme",
+  "homepage": "https://github.com/VoidElle/expo-self-signed-https#readme",
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@react-native/jest-preset": "0.88.1",

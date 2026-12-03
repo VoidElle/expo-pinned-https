@@ -44,14 +44,14 @@ describe('pinnedHttpsAdapter', () => {
   });
 
   it('maps a native timeout to ECONNABORTED', async () => {
-    request.mockRejectedValue(nativeError('ERR_PINNED_HTTPS_TIMEOUT'));
+    request.mockRejectedValue(nativeError('ERR_SELF_SIGNED_HTTPS_TIMEOUT'));
     const error = await api.get('/x').catch((e) => e);
     expect(error.code).toBe(AxiosError.ECONNABORTED);
     expect(error.message).toBe('timeout of 5000ms exceeded');
   });
 
   it('maps a trust failure to ERR_NETWORK with the cause', async () => {
-    const cause = nativeError('ERR_PINNED_HTTPS_UNTRUSTED');
+    const cause = nativeError('ERR_SELF_SIGNED_HTTPS_UNTRUSTED');
     request.mockRejectedValue(cause);
     const error = await api.get('/x').catch((e) => e);
     expect(error.code).toBe(AxiosError.ERR_NETWORK);

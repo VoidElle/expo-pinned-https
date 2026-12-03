@@ -10,7 +10,7 @@
 - Expo Go and web.
 - IPv6 literal hosts: host keys cannot contain `:`.
 - EC P-521 **server** keys: neither platform's TLS client offers the `ecdsa_secp521r1_sha512` signature scheme, so
-  the handshake fails with `ERR_PINNED_HTTPS_UNTRUSTED`. Use P-256, P-384 or RSA for the server key.
+  the handshake fails with `ERR_SELF_SIGNED_HTTPS_UNTRUSTED`. Use P-256, P-384 or RSA for the server key.
 
 ## Timeouts
 
@@ -23,7 +23,7 @@ A server that keeps sending slowly is never timed out.
 
 ## Android
 
-- `PATCH` is not supported (`HttpURLConnection` has no PATCH): it rejects with `ERR_PINNED_HTTPS_NETWORK`.
+- `PATCH` is not supported (`HttpURLConnection` has no PATCH): it rejects with `ERR_SELF_SIGNED_HTTPS_NETWORK`.
 - `GET` and `HEAD` never send a body.
 - `HttpURLConnection` uses the app-wide `CookieHandler` if the app installed one (`CookieHandler.setDefault`).
   Without one, no cookies are kept.

@@ -1,8 +1,8 @@
 import ExpoModulesCore
 
-public class ExpoPinnedHttpsModule: Module {
+public class ExpoSelfSignedHttpsModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("ExpoPinnedHttps")
+    Name("ExpoSelfSignedHttps")
 
     Class(PinnedClient.self) {
       Constructor { (config: PinnedClientConfig) in

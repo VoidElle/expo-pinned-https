@@ -13,7 +13,7 @@ The same rules apply on iOS and Android:
 3. **Pins, when given, must match.** At least one certificate of the validated chain (leaf, intermediate or the
    anchor) must have a SPKI SHA-256 equal to one of the host's pins.
 4. **Only configured hosts are reachable.** The URL host must be one of the `hosts` keys (exact match,
-   case-insensitive, any port). Other hosts reject with `ERR_PINNED_HTTPS_BAD_URL` before any connection.
+   case-insensitive, any port). Other hosts reject with `ERR_SELF_SIGNED_HTTPS_BAD_URL` before any connection.
 5. **`https` only, TLS 1.2 minimum.**
 6. **Redirects are not followed.** A 3xx resolves as a response; following it is the caller's decision.
 7. **No cookies, no cache.** The client keeps no state between requests. (Android exception: see
@@ -35,7 +35,7 @@ and requests can only go to the hosts you list.
 ## What this protects against
 
 - A different server on the same network, or anyone intercepting the traffic, without the private key of a
-  trusted certificate: the connection is refused (`ERR_PINNED_HTTPS_UNTRUSTED`).
+  trusted certificate: the connection is refused (`ERR_SELF_SIGNED_HTTPS_UNTRUSTED`).
 - A certificate issued by any public or corporate CA, including CAs installed by the user or an MDM profile: not
   trusted.
 - Requests leaking to other hosts through a redirect or a wrong URL: refused.

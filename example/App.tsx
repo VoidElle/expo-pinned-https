@@ -1,6 +1,6 @@
 import axios from 'axios';
-import { createPinnedClient, PinnedHostConfig } from 'expo-pinned-https';
-import { pinnedHttpsAdapter } from 'expo-pinned-https/axios';
+import { createPinnedClient, PinnedHostConfig } from 'expo-self-signed-https';
+import { pinnedHttpsAdapter } from 'expo-self-signed-https/axios';
 import { useEffect, useState } from 'react';
 import { Button, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -35,12 +35,12 @@ const CASES: Case[] = [
   {
     name: 'right anchor, wrong pin',
     run: (h) => get(h, 'rsa2048', { certificates: [f.rsa2048.pem], pins: [f.unrelated.pin] }),
-    expect: { code: 'ERR_PINNED_HTTPS_UNTRUSTED', message: /pin mismatch/ },
+    expect: { code: 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED', message: /pin mismatch/ },
   },
   {
     name: 'unrelated anchor',
     run: (h) => get(h, 'rsa2048', { certificates: [f.unrelated.pem] }),
-    expect: { code: 'ERR_PINNED_HTTPS_UNTRUSTED' },
+    expect: { code: 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED' },
   },
   {
     name: 'CA anchor + CA pin, CA-signed leaf',
@@ -55,12 +55,12 @@ const CASES: Case[] = [
   {
     name: 'host not configured',
     run: (h) => client(h, { certificates: [f.rsa2048.pem] }).request({ url: 'https://203.0.113.1:8443/json' }),
-    expect: { code: 'ERR_PINNED_HTTPS_BAD_URL' },
+    expect: { code: 'ERR_SELF_SIGNED_HTTPS_BAD_URL' },
   },
   {
     name: 'http:// URL',
     run: (h) => client(h, { certificates: [f.rsa2048.pem] }).request({ url: `http://${h}:8443/json` }),
-    expect: { code: 'ERR_PINNED_HTTPS_BAD_URL' },
+    expect: { code: 'ERR_SELF_SIGNED_HTTPS_BAD_URL' },
   },
   {
     name: '/redirect not followed',
@@ -70,7 +70,7 @@ const CASES: Case[] = [
   {
     name: '/slow with timeoutMs 2000',
     run: (h) => get(h, 'rsa2048', { certificates: [f.rsa2048.pem] }, '/slow', 2000),
-    expect: { code: 'ERR_PINNED_HTTPS_TIMEOUT' },
+    expect: { code: 'ERR_SELF_SIGNED_HTTPS_TIMEOUT' },
   },
   {
     name: 'axios /status/404',
@@ -125,7 +125,7 @@ export default function App() {
     if (cases.length > 1) console.log('[e2e] DONE');
   };
 
-  // `pinnedhttps-example://autorun?host=...` runs every case, at launch or while the app is open, for log-driven e2e.
+  // `selfsignedhttps-example://autorun?host=...` runs every case, at launch or while the app is open, for log-driven e2e.
   useEffect(() => {
     const onUrl = (u?: string | null) => {
       if (!u?.includes('autorun')) return;

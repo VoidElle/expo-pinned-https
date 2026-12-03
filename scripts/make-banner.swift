@@ -161,10 +161,10 @@ badge(x: 464, y: 397, color: accent, glyph: pushpin)
 
 // text
 let tx = 560.0
-text("Expo Pinned", size: 76, weight: .regular, color: .white, x: tx, y: 186)
+text("Expo Self-Signed", size: 76, weight: .regular, color: .white, x: tx, y: 186)
 text("HTTPS", size: 76, weight: .regular, color: accent, x: tx, y: 272)
-text("Self-signed certificates, trusted on purpose.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 386)
-text("Pin what you ship. Nothing else gets in.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 426)
+text("Trust only the certificates you ship.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 386)
+text("Pin their keys. Nothing else gets in.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 426)
 text("iOS  ·  Android  ·  axios", size: 24, weight: .regular, color: rgb(0x8B949E), x: tx, y: 498)
 
 NSGraphicsContext.restoreGraphicsState()

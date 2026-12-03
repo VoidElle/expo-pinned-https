@@ -13,10 +13,10 @@ The rejection is an `Error` with a `code`:
 
 | Code | When | Typical cause |
 |------|------|---------------|
-| `ERR_PINNED_HTTPS_BAD_URL` | URL not `https`, unparsable, or host not in `hosts` | Typo in the host, IP vs DNS name, `http://` URL |
-| `ERR_PINNED_HTTPS_UNTRUSTED` | Chain not anchored to the given certificates, pin mismatch, unsupported key, TLS handshake failure | Wrong or outdated certificate in the app, key rotated on the server, someone else answering on that address |
-| `ERR_PINNED_HTTPS_TIMEOUT` | No data for `timeoutMs` (default 60 s) | Device off or sleeping, wrong network |
-| `ERR_PINNED_HTTPS_NETWORK` | Any other transport failure | Connection refused, no route, Wi-Fi off, `PATCH` on Android |
+| `ERR_SELF_SIGNED_HTTPS_BAD_URL` | URL not `https`, unparsable, or host not in `hosts` | Typo in the host, IP vs DNS name, `http://` URL |
+| `ERR_SELF_SIGNED_HTTPS_UNTRUSTED` | Chain not anchored to the given certificates, pin mismatch, unsupported key, TLS handshake failure | Wrong or outdated certificate in the app, key rotated on the server, someone else answering on that address |
+| `ERR_SELF_SIGNED_HTTPS_TIMEOUT` | No data for `timeoutMs` (default 60 s) | Device off or sleeping, wrong network |
+| `ERR_SELF_SIGNED_HTTPS_NETWORK` | Any other transport failure | Connection refused, no route, Wi-Fi off, `PATCH` on Android |
 
 ## Reading the reason
 
@@ -32,7 +32,7 @@ The wording differs between iOS and Android. Branch on `code`, and use the messa
 ## Example
 
 ```ts
-import type { PinnedHttpsErrorCode } from 'expo-pinned-https';
+import type { SelfSignedHttpsErrorCode } from 'expo-self-signed-https';
 
 async function readStatus() {
   try {
@@ -40,23 +40,23 @@ async function readStatus() {
     if (res.status !== 200) throw new Error(`Device answered ${res.status}`);
     return JSON.parse(res.body);
   } catch (error) {
-    switch ((error as { code?: PinnedHttpsErrorCode }).code) {
-      case 'ERR_PINNED_HTTPS_UNTRUSTED':
+    switch ((error as { code?: SelfSignedHttpsErrorCode }).code) {
+      case 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED':
         // Not the device we know: do not retry blindly, do not fall back to plain fetch.
         console.warn('Untrusted device', (error as Error).message);
         throw error;
-      case 'ERR_PINNED_HTTPS_TIMEOUT':
-      case 'ERR_PINNED_HTTPS_NETWORK':
+      case 'ERR_SELF_SIGNED_HTTPS_TIMEOUT':
+      case 'ERR_SELF_SIGNED_HTTPS_NETWORK':
         // Device unreachable: retry later or ask the user to check the connection.
         return null;
       default:
-        throw error; // ERR_PINNED_HTTPS_BAD_URL is a bug in the app
+        throw error; // ERR_SELF_SIGNED_HTTPS_BAD_URL is a bug in the app
     }
   }
 }
 ```
 
-Treat `ERR_PINNED_HTTPS_UNTRUSTED` as a security signal, not a network glitch. Never react to it by retrying
+Treat `ERR_SELF_SIGNED_HTTPS_UNTRUSTED` as a security signal, not a network glitch. Never react to it by retrying
 with a client that trusts more.
 
 ## axios
@@ -66,10 +66,10 @@ with a client that trusts more.
 | Client result | axios error |
 |---------------|-------------|
 | Status rejected by `validateStatus` | `ERR_BAD_REQUEST` (4xx) or `ERR_BAD_RESPONSE` (5xx), `error.response` set |
-| `ERR_PINNED_HTTPS_TIMEOUT` | `ECONNABORTED`, message `timeout of <n>ms exceeded` |
+| `ERR_SELF_SIGNED_HTTPS_TIMEOUT` | `ECONNABORTED`, message `timeout of <n>ms exceeded` |
 | Any other client error | `ERR_NETWORK`, message `Network Error` |
 
-The original client error, with its `ERR_PINNED_HTTPS_*` code, is on `error.cause`:
+The original client error, with its `ERR_SELF_SIGNED_HTTPS_*` code, is on `error.cause`:
 
 ```ts
 import axios from 'axios';
@@ -77,7 +77,7 @@ import axios from 'axios';
 try {
   await api.get('/api/status');
 } catch (error) {
-  if (axios.isAxiosError(error) && (error.cause as { code?: string })?.code === 'ERR_PINNED_HTTPS_UNTRUSTED') {
+  if (axios.isAxiosError(error) && (error.cause as { code?: string })?.code === 'ERR_SELF_SIGNED_HTTPS_UNTRUSTED') {
     // untrusted server
   }
 }

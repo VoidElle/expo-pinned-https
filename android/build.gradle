@@ -3,11 +3,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'expo.modules.pinnedhttps'
+group = 'expo.modules.selfsignedhttps'
 version = '0.1.0'
 
 android {
-  namespace "expo.modules.pinnedhttps"
+  namespace "expo.modules.selfsignedhttps"
   defaultConfig {
     versionCode 1
     versionName "0.1.0"

@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="./assets/banner.png" alt="expo-pinned-https: trust only the certificates you ship" width="640">
+  <img src="./assets/banner.png" alt="expo-self-signed-https: trust only the certificates you ship" width="640">
   <br><br>
-  <a href="https://github.com/VoidElle/expo-pinned-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-pinned-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/VoidElle/expo-pinned-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-pinned-https?style=flat-square" alt="license"></a>
+  <a href="https://github.com/VoidElle/expo-self-signed-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-self-signed-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/VoidElle/expo-self-signed-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-self-signed-https?style=flat-square" alt="license"></a>
   <img src="https://img.shields.io/badge/Expo%20SDK-58-000020?style=flat-square&logo=expo" alt="Expo SDK 58">
   <img src="https://img.shields.io/badge/iOS-%E2%89%A516.4-black?style=flat-square&logo=apple" alt="iOS 16.4+">
   <img src="https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+">
@@ -31,7 +31,7 @@ devices on a local network or a device hotspot. iOS and Android, with an optiona
 ## Install 📦
 
 ```sh
-npx expo install expo-pinned-https
+npx expo install expo-self-signed-https
 ```
 
 Needs a development build (`npx expo prebuild`): not available in Expo Go.
@@ -39,7 +39,7 @@ Needs a development build (`npx expo prebuild`): not available in Expo Go.
 ## Quick start 🚀
 
 ```ts
-import { createPinnedClient } from 'expo-pinned-https';
+import { createPinnedClient } from 'expo-self-signed-https';
 
 const client = createPinnedClient({
   hosts: { '192.168.1.10': { certificates: [DEVICE_CERT_PEM] } },

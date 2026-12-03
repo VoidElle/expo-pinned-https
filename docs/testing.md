@@ -52,8 +52,8 @@ Metro must watch files: start it without `CI=1`, and after regenerating the fixt
 Tap **Run all** in the app, or open the autorun link:
 
 ```sh
-xcrun simctl openurl booted 'pinnedhttps-example://autorun'
-adb shell am start -a android.intent.action.VIEW -d 'pinnedhttps-example://autorun?host=10.0.2.2'
+xcrun simctl openurl booted 'selfsignedhttps-example://autorun'
+adb shell am start -a android.intent.action.VIEW -d 'selfsignedhttps-example://autorun?host=10.0.2.2'
 ```
 
 iOS asks to confirm the link. The host defaults to `127.0.0.1` on the iOS simulator and `10.0.2.2` on the Android
@@ -73,14 +73,14 @@ the run ends with `[e2e] DONE`. The lines appear in the Metro terminal, and also
 |------|----------|
 | right anchor, no pins | 200 |
 | right anchor, right pin | 200 |
-| right anchor, wrong pin | `ERR_PINNED_HTTPS_UNTRUSTED` (pin mismatch) |
-| unrelated anchor | `ERR_PINNED_HTTPS_UNTRUSTED` |
+| right anchor, wrong pin | `ERR_SELF_SIGNED_HTTPS_UNTRUSTED` (pin mismatch) |
+| unrelated anchor | `ERR_SELF_SIGNED_HTTPS_UNTRUSTED` |
 | CA anchor + CA pin, CA-signed leaf | 200 |
 | RSA 2048 / 3072 / 4096, EC P-256 / P-384, each with its pin | 200 |
-| host not configured | `ERR_PINNED_HTTPS_BAD_URL` |
-| `http://` URL | `ERR_PINNED_HTTPS_BAD_URL` |
+| host not configured | `ERR_SELF_SIGNED_HTTPS_BAD_URL` |
+| `http://` URL | `ERR_SELF_SIGNED_HTTPS_BAD_URL` |
 | `/redirect` | 302, not followed |
-| `/slow` with `timeoutMs: 2000` | `ERR_PINNED_HTTPS_TIMEOUT` |
+| `/slow` with `timeoutMs: 2000` | `ERR_SELF_SIGNED_HTTPS_TIMEOUT` |
 | axios `/status/404`, `/status/500` | `ERR_BAD_REQUEST`, `ERR_BAD_RESPONSE` |
 | axios `POST /echo` JSON | 200 |
 

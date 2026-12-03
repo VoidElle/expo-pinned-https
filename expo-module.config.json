@@ -1,9 +1,9 @@
 {
   "platforms": ["apple", "android"],
   "apple": {
-    "modules": ["ExpoPinnedHttpsModule"]
+    "modules": ["ExpoSelfSignedHttpsModule"]
   },
   "android": {
-    "modules": ["expo.modules.pinnedhttps.ExpoPinnedHttpsModule"]
+    "modules": ["expo.modules.selfsignedhttps.ExpoSelfSignedHttpsModule"]
   }
 }

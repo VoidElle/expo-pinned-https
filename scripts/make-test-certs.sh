@@ -18,7 +18,7 @@ fi
 self_signed() {
   local name="$1"
   shift
-  openssl req -x509 -nodes -days "$DAYS" -subj "/CN=expo-pinned-https test $name" \
+  openssl req -x509 -nodes -days "$DAYS" -subj "/CN=expo-self-signed-https test $name" \
     -keyout "$name.key.pem" -out "$name.cert.pem" "$@" 2>/dev/null
 }
 
@@ -31,7 +31,7 @@ self_signed unrelated -newkey rsa:2048 # wrong-anchor case: never served
 
 # CA-as-anchor case: small CA + EC leaf signed by it
 self_signed ca -newkey rsa:2048 -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
-openssl req -new -nodes -newkey ec -pkeyopt ec_paramgen_curve:P-256 -subj "/CN=expo-pinned-https test ca-leaf" \
+openssl req -new -nodes -newkey ec -pkeyopt ec_paramgen_curve:P-256 -subj "/CN=expo-self-signed-https test ca-leaf" \
   -keyout ca-leaf.key.pem -out ca-leaf.csr.pem 2>/dev/null
 openssl x509 -req -in ca-leaf.csr.pem -CA ca.cert.pem -CAkey ca.key.pem -CAcreateserial -days "$DAYS" \
   -extfile <(printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\n') \
