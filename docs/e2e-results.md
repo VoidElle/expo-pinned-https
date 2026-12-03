@@ -47,3 +47,6 @@ server, example app); P-521 server keys are documented as unsupported. Reproduce
 `openssl s_client -connect 127.0.0.1:8448 -sigalgs "ECDSA+SHA256:ECDSA+SHA384:RSA-PSS+SHA256:RSA+SHA256"`
 (alert 40); with `-sigalgs ECDSA+SHA512` the handshake succeeds (port 8448 served the P-521 cert at the time). Platform limit, not a pinning bug: a P-521 *server*
 key cannot be used. A P-521 key elsewhere in the chain (e.g. a CA) was not tested.
+
+Rerun after removing the P-521 case (certs regenerated, Metro restarted with `--clear`): 17/17 pass on iOS and
+17/17 on Android.
