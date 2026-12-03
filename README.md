@@ -1,9 +1,6 @@
 <div align="center">
-  <img src="./assets/logo.svg" alt="Logo" height="200">
-  <br>
-  <h1>expo-pinned-https</h1>
-  <p><em>HTTPS for Expo and React Native that trusts only the certificates you ship</em></p>
-  <br>
+  <img src="./assets/banner.png" alt="expo-pinned-https: trust only the certificates you ship" width="100%">
+  <br><br>
   <a href="https://github.com/VoidElle/expo-pinned-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-pinned-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/VoidElle/expo-pinned-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-pinned-https?style=flat-square" alt="license"></a>
   <img src="https://img.shields.io/badge/Expo%20SDK-58-000020?style=flat-square&logo=expo" alt="Expo SDK 58">
