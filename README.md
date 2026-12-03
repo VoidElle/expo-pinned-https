@@ -1,27 +1,51 @@
-# expo-pinned-https
+<div align="center">
+  <h1>expo-pinned-https</h1>
+  <p><em>HTTPS for Expo and React Native that trusts only the certificates you ship</em></p>
+  <br>
+  <a href="https://github.com/VoidElle/expo-pinned-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-pinned-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/VoidElle/expo-pinned-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-pinned-https?style=flat-square" alt="license"></a>
+  <img src="https://img.shields.io/badge/Expo%20SDK-58-000020?style=flat-square&logo=expo" alt="Expo SDK 58">
+  <img src="https://img.shields.io/badge/iOS-%E2%89%A516.4-black?style=flat-square&logo=apple" alt="iOS 16.4+">
+  <img src="https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+</div>
+
+<br>
 
 HTTPS client for Expo / React Native that trusts **only** the certificates you give it, and optionally pins their
 public key (SPKI). It is made for hosts that the system trust store cannot verify: self-signed certificates and
 IP-only hosts such as IoT devices on a local network or a device hotspot. iOS and Android, with an optional axios
 adapter.
 
-**When not to use it.** For a public internet host with a certificate from a real CA, use the platform's normal TLS
-(`fetch`), and pin with Android Network Security Config or iOS `NSPinnedDomains` if you need pinning. This library
-never trusts system CAs and does not check the hostname (see [Trust rules](#trust-rules)), which is the right trade
-for a device you ship certificates for, not for the open web.
+> [!WARNING]
+> **Not for public internet hosts.** For a host with a certificate from a real CA, use the platform's normal TLS
+> (`fetch`), and pin with Android Network Security Config or iOS `NSPinnedDomains` if you need pinning. This library
+> never trusts system CAs and does not check the hostname (see [Trust rules](#trust-rules-)), which is the right
+> trade for a device you ship certificates for, not for the open web.
 
-## Install
+## Features ✨
+
+- 🔒 **Your certificates only**: system CAs are never trusted
+- 📌 **Optional SPKI pins** over the validated chain (leaf, intermediate or anchor)
+- 🏠 **Self-signed and IP-only hosts**: no hostname / SAN check
+- 🚦 **Host allowlist**, `https` only, redirects not followed, TLS 1.2 minimum
+- 🍪 **No cookies, no cache**
+- 🧩 **axios adapter** (`expo-pinned-https/axios`)
+- 🧭 **Same rules and error codes** on iOS and Android, with the refusal reason in the message
+
+## Installation 📦
 
 ```sh
 npx expo install expo-pinned-https
 ```
 
-The package contains native code: it needs a development build or `npx expo prebuild`. It does not work in Expo Go
-or on web.
+> [!IMPORTANT]
+> The package contains native code: it needs a development build or `npx expo prebuild`. It does not work in
+> Expo Go or on web.
 
 Minimums: iOS 16.4, Android API 24 (Expo SDK 58).
 
-## Quick start
+## Quick start 🚀
 
 ```ts
 import { createPinnedClient } from 'expo-pinned-https';
@@ -49,7 +73,7 @@ const res = await client.request({
 `request` resolves for **every** HTTP status, 4xx and 5xx included. It rejects only on a transport failure, with
 one of the [error codes](#error-codes).
 
-### axios
+### axios 🧩
 
 `axios` (>= 1.6) is an optional peer dependency.
 
@@ -65,7 +89,7 @@ The adapter follows axios semantics: `validateStatus` decides which statuses rej
 `ECONNABORTED`; any other transport failure, trust failures included, rejects with `ERR_NETWORK`, and the pinned
 client's error is on `error.cause`. Only string request bodies and `responseType` `json` or `text` are supported.
 
-## Getting the certificate and the pin
+## Getting the certificate and the pin 🔑
 
 Get the certificate the server sends:
 
@@ -74,8 +98,11 @@ openssl s_client -connect 192.168.1.10:443 -showcerts </dev/null
 ```
 
 Copy each `-----BEGIN CERTIFICATE-----` … `-----END CERTIFICATE-----` block you want to trust into its own entry of
-`certificates`. Check the fingerprint against a trusted source before you ship it: what you just downloaded is only
-as trustworthy as the network you downloaded it over.
+`certificates`.
+
+> [!CAUTION]
+> Check the fingerprint against a trusted source before you ship it: what you just downloaded is only as
+> trustworthy as the network you downloaded it over.
 
 Compute the pin (base64 SHA-256 of the SubjectPublicKeyInfo) of a certificate in `cert.pem`:
 
@@ -84,7 +111,7 @@ openssl x509 -in cert.pem -pubkey -noout | openssl pkey -pubin -outform der \
   | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
-## Trust rules
+## Trust rules 🔐
 
 The same rules apply on iOS and Android:
 
@@ -104,7 +131,7 @@ The same rules apply on iOS and Android:
 Certificates are passed at runtime from JS. Whoever can change your JS (for example through an OTA update) can
 change the trusted certificates: that is the same party that already controls the app.
 
-## Error codes
+## Error codes 🚨
 
 `request` rejects with an error whose `code` is one of:
 
@@ -121,7 +148,7 @@ The message carries the reason, for example `SPKI pin mismatch: got X, expected 
 path or whitespace, a certificate that is not exactly one PEM block, a pin that is not a base64 SHA-256. A PEM that
 passes this check but is not a valid X.509 certificate throws `ERR_PINNED_HTTPS_BAD_CONFIG` from the native side.
 
-## Debug logs
+## Debug logs 🔍
 
 With `debug: true` the native side logs each request: method, URL, status, timing and trust decisions; on iOS also
 the negotiated TLS version and cipher. Failed requests are logged always. Bodies and header values are never logged.
@@ -129,12 +156,12 @@ the negotiated TLS version and cipher. Failed requests are logged always. Bodies
 - iOS: `os.Logger`, subsystem `ExpoPinnedHttps` (Console.app or Xcode).
 - Android: Logcat tag `ExpoPinnedHttps`.
 
-## Certificate rotation
+## Certificate rotation 🔄
 
 Ship the new certificate (and its pin) next to the old one in the same host entry. Remove the old one in a later
 release, after the devices have switched to the new certificate.
 
-## Limitations
+## Limitations ⚠️
 
 - String bodies only: no binary request or response bodies, no FormData, no streaming.
 - No cancellation / `AbortSignal`, no mTLS (client certificates), no config plugin.
@@ -148,7 +175,7 @@ release, after the devices have switched to the new certificate.
 - Android: `HttpURLConnection` uses the app-wide `CookieHandler` if the host app installed one. Without one, no
   cookies are kept.
 
-## Development
+## Development 🛠️
 
 ```sh
 npm install
@@ -158,6 +185,6 @@ npm run build && npm run lint && npm test
 End-to-end: [docs/e2e-results.md](docs/e2e-results.md) describes the example app, the local test server and how to
 run every case on a simulator and an emulator.
 
-## License
+## License 📄
 
 MIT
