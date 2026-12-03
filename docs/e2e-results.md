@@ -42,7 +42,8 @@ after the fix.
 | axios `POST /echo` JSON | pass (200) | pass (200) |
 
 P-521: the server refuses the ClientHello. A P-521 server key needs the `ecdsa_secp521r1_sha512` signature
-scheme, and neither platform TLS client offers it. Reproduced with
+scheme, and neither platform TLS client offers it. The case was then removed from the e2e suite (cert script, test
+server, example app); P-521 server keys are documented as unsupported. Reproduced with
 `openssl s_client -connect 127.0.0.1:8448 -sigalgs "ECDSA+SHA256:ECDSA+SHA384:RSA-PSS+SHA256:RSA+SHA256"`
-(alert 40); with `-sigalgs ECDSA+SHA512` the handshake succeeds. Platform limit, not a pinning bug: a P-521 *server*
+(alert 40); with `-sigalgs ECDSA+SHA512` the handshake succeeds (port 8448 served the P-521 cert at the time). Platform limit, not a pinning bug: a P-521 *server*
 key cannot be used. A P-521 key elsewhere in the chain (e.g. a CA) was not tested.

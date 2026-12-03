@@ -5,7 +5,7 @@ Owns `example/`, `scripts/`, `test-server/`. Read [00-overview.md](00-overview.m
 ## Steps
 
 1. `scripts/make-test-certs.sh` — openssl, writes to `test-server/certs/` (gitignored except a README):
-   - one self-signed leaf per key type: RSA 2048, RSA 3072, RSA 4096, EC P-256, EC P-384, EC P-521,
+   - one self-signed leaf per key type: RSA 2048, RSA 3072, RSA 4096, EC P-256, EC P-384 (no P-521: see e2e-results.md),
      validity 20 years, no `serverAuth` EKU on at least one (the IoT case);
    - a small CA + leaf signed by it (CA-as-anchor case);
    - an unrelated self-signed cert (wrong-anchor case);

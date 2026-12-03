@@ -27,7 +27,6 @@ self_signed rsa3072 -newkey rsa:3072
 self_signed rsa4096 -newkey rsa:4096
 self_signed ec256 -newkey ec -pkeyopt ec_paramgen_curve:P-256
 self_signed ec384 -newkey ec -pkeyopt ec_paramgen_curve:P-384
-self_signed ec521 -newkey ec -pkeyopt ec_paramgen_curve:P-521
 self_signed unrelated -newkey rsa:2048 # wrong-anchor case: never served
 
 # CA-as-anchor case: small CA + EC leaf signed by it

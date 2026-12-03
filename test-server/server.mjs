@@ -13,7 +13,6 @@ export const SERVERS = {
   rsa4096: 8445,
   ec256: 8446,
   ec384: 8447,
-  ec521: 8448,
   'ca-leaf': 8449,
 };
 

@@ -54,7 +54,7 @@ android/.../PinningUtils.kt  pure JVM helpers: error codes, PEM parse, anchor-on
 example/                     Expo SDK 58 app, "expo-pinned-https": "file:..", autolinking nativeModulesDir ".."
 scripts/make-test-certs.sh   openssl test certs → test-server/certs/, prints pins
 scripts/make-fixtures.mjs    → example/fixtures.ts (PEM, pin, port per cert)
-test-server/server.mjs       Node https, no deps; no args = every cert on its own port 8443–8449
+test-server/server.mjs       Node https, no deps; no args = every cert on its own port 8443–8449 (8448 unused)
 ```
 
 ## JS ⇄ native contract (do not change without changing all three layers)
@@ -77,7 +77,8 @@ iOS
 - Per-request delegate via `session.data(for:delegate:)` (iOS 15+) instead of a session delegate + lock-guarded map.
 - Host matching is case-insensitive (Android aligned in `e00fc5c`).
 - Pins are matched against every certificate of the validated chain.
-- SPKI header table extended with RSA 3072 and EC P-521; all 6 verified byte-for-byte against openssl.
+- SPKI header table extended with RSA 3072 and EC P-521; all 6 verified byte-for-byte against openssl. P-521 stays for
+  CA keys; a P-521 *server* key fails the TLS handshake on both platforms (see e2e-results.md), so it left the e2e suite.
 
 Android
 - Pins are matched against the served chain **plus** the configured anchor that signed the top certificate (servers
@@ -127,7 +128,7 @@ contract or error codes. Likely first failures:
 
 ```sh
 scripts/make-test-certs.sh && node scripts/make-fixtures.mjs
-node test-server/server.mjs                     # ports 8443–8449
+node test-server/server.mjs                     # ports 8443–8447, 8449
 xcrun simctl openurl booted 'pinnedhttps-example://autorun'
 adb shell am start -a android.intent.action.VIEW -d 'pinnedhttps-example://autorun?host=10.0.2.2'
 ```
@@ -146,6 +147,7 @@ Follow [plan/06-docs-and-publish.md](plan/06-docs-and-publish.md). Also document
   on the app.
 - Timeouts are idle timeouts (connect + each read on Android, `timeoutInterval` on iOS), not total-request.
 - One PEM per `certificates` entry. PATCH unsupported on Android.
+- EC P-521 server keys unsupported on both platforms (TLS clients do not offer `ecdsa_secp521r1_sha512`).
 - Minimums: iOS 16.4 (podspec), Android minSdk from the Expo template (24 per the Android implementer; verify).
   `00-overview.md` says iOS 15.1+: fix it to match.
 - Host keys are case-insensitive; no IPv6 hosts (JS validation rejects `:`).

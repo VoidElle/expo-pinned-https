@@ -19,7 +19,7 @@ const get = (host: string, cert: string, config: PinnedHostConfig, path = '/json
 const api = (host: string) =>
   axios.create({ adapter: pinnedHttpsAdapter(client(host, { certificates: [f.rsa2048.pem] })) });
 
-const KEY_TYPES = ['rsa2048', 'rsa3072', 'rsa4096', 'ec256', 'ec384', 'ec521'];
+const KEY_TYPES = ['rsa2048', 'rsa3072', 'rsa4096', 'ec256', 'ec384'];
 
 const CASES: Case[] = [
   {
