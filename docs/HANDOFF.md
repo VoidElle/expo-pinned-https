@@ -7,11 +7,12 @@ Last updated: 2026-12-03.
 
 - Branch `feat/initial-implementation` (pushed, in sync with `origin`). `main` holds only the GitHub initial commit.
 - Plan: [docs/plan/](plan/) — `00-overview.md` is the source of truth for API, trust rules, error codes, non-goals.
-- Done: 01 scaffold, 02 JS, 03 iOS, 04 Android, 05 tooling (example app, test certs, test server).
-- **Not done: the native code has never been compiled against the real ExpoModulesCore** (iOS and Android), and no
-  e2e case has run. The previous session could not run `npx expo prebuild` / `npx expo run:*` (permission rules of
-  another project). That is the next step.
-- Then 06: README, CHANGELOG, CI + npm publish workflows.
+- Done: 01–06. Native builds pass on iOS and Android; e2e 17/17 on both (docs/e2e-results.md). README, CHANGELOG,
+  `.github/workflows/ci.yml` and `publish.yml` written.
+- **Not done: publishing.** The maintainer asked not to publish yet. `publish.yml` runs only on a pushed `v*` tag:
+  do not push one. Before the first publish: check the `expo-pinned-https` name is free on npm, add the
+  `NPM_TOKEN` secret, `npm pack --dry-run`.
+- Next: open the PR `feat/initial-implementation` → `main` when the maintainer asks; the maintainer merges.
 
 ## Rules for this repo
 

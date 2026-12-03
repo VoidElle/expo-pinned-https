@@ -85,7 +85,7 @@ redirects, config plugin, Expo Go (native module ⇒ dev client / prebuild only)
 
 - TypeScript strict. Package created with `create-expo-module` (standalone, not `--local`).
 - Swift: Expo Modules API definition DSL (`Module`, `Class`, `SharedObject`). Kotlin: same.
-- Minimum: iOS 15.1+ (what the Expo SDK template sets), Android minSdk from the Expo template.
+- Minimum: iOS 16.4 (podspec, from the Expo SDK 58 template), Android API 24 (Expo SDK 58 default).
 - Logs: never log request/response bodies or header values; log URL, status, timings, trust reasons.
 - Comments only for the *why*.
 - Each work item ends with its own checks passing (`npm run build`, `npm run lint`, `npm test`, and the native

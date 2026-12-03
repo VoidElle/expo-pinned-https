@@ -18,6 +18,7 @@
   "files": [
     "build",
     "src",
+    "!src/__tests__",
     "ios",
     "android",
     "!ios/build",
