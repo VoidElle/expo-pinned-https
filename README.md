@@ -52,7 +52,3 @@ const res = await client.request({ url: 'https://192.168.1.10/api/status' });
 
 Everything else (API, error handling, certificates and pins, security model, debugging, limitations, testing,
 contributing) is in the **[documentation index](docs/README.md)**.
-
-## License 📄
-
-[MIT](LICENSE)
