@@ -15,6 +15,10 @@ HTTPS client for Expo / React Native that trusts **only** the certificates you s
 pins. Made for hosts the system trust store cannot verify: self-signed certificates and IP-only hosts, such as IoT
 devices on a local network or a device hotspot. iOS and Android, with an optional axios adapter.
 
+**Why you need it:** iOS and Android reject these certificates on their own. With `fetch` or axios the TLS
+handshake is aborted as soon as the server presents its certificate, and the request fails at once with a generic
+`Network request failed`, before any HTTP exchange. JavaScript has no option to accept the certificate.
+
 > [!WARNING]
 > **Not for public internet hosts.** It never trusts system CAs and does not check the hostname. Read the security
 > model in the [documentation](docs/README.md) before shipping.
