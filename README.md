@@ -1,4 +1,6 @@
 <div align="center">
+  <img src="./assets/logo.svg" alt="Logo" height="200">
+  <br>
   <h1>expo-pinned-https</h1>
   <p><em>HTTPS for Expo and React Native that trusts only the certificates you ship</em></p>
   <br>
