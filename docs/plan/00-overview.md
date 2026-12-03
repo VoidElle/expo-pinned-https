@@ -4,7 +4,7 @@ HTTPS client for Expo / React Native that trusts **only** the certificates the a
 their SPKI. Target: self-signed certificates and IP-only hosts (IoT devices, local hotspots). iOS + Android,
 optional axios adapter. MIT, published on npm.
 
-Reference implementation (private, iOS only): a URLSession-based Expo module written for a wallbox local REST API.
+Reference implementation (private, iOS only): a URLSession-based Expo module written for an IoT device local REST API.
 This library generalises it. **No vendor names, IPs, certificates or pins from that project go in this repo.**
 
 ## Work items

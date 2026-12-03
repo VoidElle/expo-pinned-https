@@ -3,9 +3,7 @@
 Owns `ios/` only. Read [00-overview.md](00-overview.md) first. The JS ⇄ native contract is defined in
 [02-js.md](02-js.md) (`ExpoPinnedHttpsModule.ts` section): implement exactly that.
 
-Reference implementation to port (read-only, do **not** copy vendor names, IPs, certificate names or pins):
-`/Volumes/NVME-Ext/Development/Work/wla-monorepo/modules/vestel-tls/ios/VestelTlsModule.swift` and
-`VestelTlsConstants.swift` (SPKI header table).
+Reference implementation: a private URLSession-based module (not in this repo), already ported into `ios/`.
 
 ## Design
 
