@@ -1,6 +1,6 @@
 {
   "name": "expo-self-signed-https",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTTPS client for Expo/React Native that trusts only the certificates you provide and pins their SPKI.",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -27,8 +27,7 @@
     "!android/.cxx",
     "expo-module.config.json",
     "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
+    "LICENSE"
   ],
   "scripts": {
     "build": "node internal/module_scripts/build.js",

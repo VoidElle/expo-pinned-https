@@ -19,4 +19,4 @@
 
 - [Contributing](CONTRIBUTING.md): setup, checks, code layout, the JS ⇄ native contract.
 - [Testing](testing.md): unit tests and the end-to-end suite.
-- [Changelog](../CHANGELOG.md)
+- [Releases](https://github.com/VoidElle/expo-self-signed-https/releases)

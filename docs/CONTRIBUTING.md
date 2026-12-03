@@ -60,4 +60,4 @@ A change to the trust rules must keep iOS and Android identical and update the [
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`fix(ios): …`,
   `docs: …`).
 - Generated test certificates and `example/fixtures.ts` are gitignored: never commit keys or certificates.
-- User-facing changes get a line in [CHANGELOG.md](../CHANGELOG.md).
+- User-facing changes are described in the GitHub release notes.
