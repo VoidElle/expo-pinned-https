@@ -48,7 +48,10 @@
     "self-signed",
     "iot"
   ],
-  "repository": "https://github.com/VoidElle/expo-self-signed-https",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoidElle/expo-self-signed-https.git"
+  },
   "bugs": {
     "url": "https://github.com/VoidElle/expo-self-signed-https/issues"
   },
