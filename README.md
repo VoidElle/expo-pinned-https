@@ -17,7 +17,7 @@ devices on a local network or a device hotspot. iOS and Android, with an optiona
 
 > [!WARNING]
 > **Not for public internet hosts.** It never trusts system CAs and does not check the hostname. Read the security
-> model in the [documentation](docs/index.md) before shipping.
+> model in the [documentation](docs/README.md) before shipping.
 
 ## Features ✨
 
@@ -51,7 +51,7 @@ const res = await client.request({ url: 'https://192.168.1.10/api/status' });
 ## Documentation 📖
 
 Everything else (API, error handling, certificates and pins, security model, debugging, limitations, testing,
-contributing) is in the **[documentation index](docs/index.md)**.
+contributing) is in the **[documentation index](docs/README.md)**.
 
 ## License 📄
 
