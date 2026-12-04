@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/banner.png" alt="expo-self-signed-https: trust only the certificates you ship" width="640">
+  <img src="./assets/banner.png" alt="expo-self-signed-https: accept the certificates the OS rejects, but only the ones you ship" width="640">
   <br><br>
   <a href="https://github.com/VoidElle/expo-self-signed-https/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VoidElle/expo-self-signed-https/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/VoidElle/expo-self-signed-https/blob/main/LICENSE"><img src="https://img.shields.io/github/license/VoidElle/expo-self-signed-https?style=flat-square" alt="license"></a>

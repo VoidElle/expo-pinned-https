@@ -1,5 +1,5 @@
 // Renders assets/banner.png (1280x640). Usage: swift scripts/make-banner.swift assets/banner.png
-// Story: a self-signed .pem (red "!", not trusted by the system) becomes a pinned one (blue pin).
+// Story: a self-signed .pem (red "!", rejected by the system) becomes trusted by the app (blue check).
 import AppKit
 
 let W = 1280.0, H = 640.0
@@ -110,33 +110,19 @@ func exclamation(_ x: CGFloat, _ y: CGFloat) {
   NSBezierPath(ovalIn: NSRect(x: x - 4.5, y: y + 9, width: 9, height: 9)).fill()
 }
 
-func pushpin(_ x: CGFloat, _ y: CGFloat) {
-  NSGraphicsContext.saveGraphicsState()
-  let t = NSAffineTransform()
-  t.translateX(by: x, yBy: y)
-  t.rotate(byDegrees: 45)
-  t.concat()
-  NSColor.white.setFill()
+func checkmark(_ x: CGFloat, _ y: CGFloat) {
+  let check = NSBezierPath()
+  check.lineWidth = 6
+  check.lineCapStyle = .round
+  check.lineJoinStyle = .round
+  check.move(to: NSPoint(x: x - 12, y: y + 1))
+  check.line(to: NSPoint(x: x - 3, y: y + 10))
+  check.line(to: NSPoint(x: x + 13, y: y - 9))
   NSColor.white.setStroke()
-  NSBezierPath(roundedRect: NSRect(x: -8, y: -18, width: 16, height: 6), xRadius: 3, yRadius: 3).fill() // head
-  let body = NSBezierPath()
-  body.move(to: NSPoint(x: -5, y: -12))
-  body.line(to: NSPoint(x: 5, y: -12))
-  body.line(to: NSPoint(x: 6, y: -3))
-  body.line(to: NSPoint(x: -6, y: -3))
-  body.close()
-  body.fill()
-  NSBezierPath(roundedRect: NSRect(x: -12, y: -4, width: 24, height: 6), xRadius: 3, yRadius: 3).fill() // collar
-  let needle = NSBezierPath()
-  needle.lineWidth = 3
-  needle.lineCapStyle = .round
-  needle.move(to: NSPoint(x: 0, y: 2))
-  needle.line(to: NSPoint(x: 0, y: 18))
-  needle.stroke()
-  NSGraphicsContext.restoreGraphicsState()
+  check.stroke()
 }
 
-// before: self-signed, not trusted by the system
+// before: self-signed, rejected by the system
 cg.setAlpha(0.6)
 pemDocument(x: 90, y: 237, seal: red)
 cg.setAlpha(1)
@@ -155,16 +141,16 @@ arrow.line(to: NSPoint(x: 298, y: 334))
 rgb(0x6E7681).setStroke()
 arrow.stroke()
 
-// after: same certificate, pinned by the app
+// after: same certificate, trusted because the app ships it
 pemDocument(x: 340, y: 237, seal: accent)
-badge(x: 464, y: 397, color: accent, glyph: pushpin)
+badge(x: 464, y: 397, color: accent, glyph: checkmark)
 
 // text
 let tx = 560.0
 text("Expo Self-Signed", size: 76, weight: .regular, color: .white, x: tx, y: 186)
 text("HTTPS", size: 76, weight: .regular, color: accent, x: tx, y: 272)
-text("Trust only the certificates you ship.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 386)
-text("Pin their keys. Nothing else gets in.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 426)
+text("Accept the certificates the OS rejects,", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 386)
+text("but only the ones you ship.", size: 28, weight: .regular, color: rgb(0xC9D1D9), x: tx, y: 426)
 text("iOS  ·  Android  ·  axios", size: 24, weight: .regular, color: rgb(0x8B949E), x: tx, y: 498)
 
 NSGraphicsContext.restoreGraphicsState()
