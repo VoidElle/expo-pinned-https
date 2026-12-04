@@ -19,6 +19,11 @@ devices on a local network or a device hotspot. iOS and Android, with an optiona
 > **Why you need it:** iOS and Android reject these certificates on their own. With `fetch` or axios the TLS
 > handshake is aborted as soon as the server presents its certificate, and the request fails at once with a generic
 > `Network request failed`, before any HTTP exchange. JavaScript has no option to accept the certificate.
+>
+> The obvious workaround, native code that accepts every certificate, is not an option for a store app: Google Play
+> flags an `X509TrustManager` that trusts everything and a `HostnameVerifier` that always returns `true`, and can block
+> your updates until they are removed. It would also trust anyone answering on that address. This library accepts
+> only the certificates you ship.
 
 > [!WARNING]
 > **Not for public internet hosts.** It never trusts system CAs and does not check the hostname. Read the security
